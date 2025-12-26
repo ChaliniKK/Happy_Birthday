@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday :3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(#ffe6f0, #fff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ea8169;
+
+      margin-bottom: 40px;
+    }
+
+    /* Cake wrapper */
+    .cake-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Candle */
+    .candle {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 50px;
+      background: #f3dba3;
+      border-radius: 6px;
+    }
+
+    /* Flame */
+    .flame {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 26px;
+      background: rgba(255, 166, 0, 0.804);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite;
+      transition: opacity 2s ease;
+    }
+
+    .flame.off {
+      opacity: 0;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Cake image */
+    .cake-image {
+      width: 270px;
+      height: auto;
+    }
+
+
+    .text {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      color: #444444;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 26px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 20px;
+      background: #ff5c8a;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #ffc1d1;
+      cursor: not-allowed;
+    }
+
+    .back {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #666;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="banner">
+    <span style="color: rgb(235, 178, 190);">˙✧˖°</span>
+    Happy Birthday!
+    <span style="color: rgb(235, 178, 190);">⋆｡˚꩜</span>
+</div>
+   
+
+  <div class="cake-wrapper">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+
+    <img src="cake.png" class="cake-image">
+
+  <div class="text" id="text">
+    ૮꒰ ˶• ༝ •˶꒱ა ♡ <br>
+    Press the button to blow the candle 🎂</div>
+
+  <button id="blowBtn" onclick="startCountdown()">Blow the candle</button>
+
+  <a class="back" href="index.html">← Back to first page</a>
+
+  <script>
+    let count = 5;
+    let started = false;
+
+    function startCountdown() {
+      if (started) return;
+      started = true;
+
+      const btn = document.getElementById("blowBtn");
+      const text = document.getElementById("text");
+      const flame = document.getElementById("flame");
+
+      btn.disabled = true;
+      text.innerText = "Blow the candle in " + count;
+
+      const timer = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+          text.innerText = "Blow the candle in " + count;
+        } else {
+          clearInterval(timer);
+          flame.classList.add("off");
+          text.innerText = "Yeppieee! Make a wish✨";
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
